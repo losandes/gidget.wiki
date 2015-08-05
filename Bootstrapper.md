@@ -1,0 +1,1 @@
+The Gidget Bootstrapper provides a simple way to start your app.
