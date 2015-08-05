@@ -52,7 +52,7 @@ Each route can have a pipeline, which is to say that you can introduce ``before`
 ```JavaScript
 var controller = new Gidget.GidgetModule();
 
-contoller.register.get('/my/get', new GidgetRoute({
+contoller..get['/my/get'] = new GidgetRoute({
     before: function (err, res) {
         // do something before the routeHandler fires
         // changes you make to the response object are 
@@ -64,5 +64,5 @@ contoller.register.get('/my/get', new GidgetRoute({
     after: function (err, res) {
         // do something after the routeHandler fires    
     }
-}));
+});
 ```
