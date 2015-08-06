@@ -14,13 +14,13 @@ Gidget.Bootstrapper(null, {
         // here. you would merely register them
         var controller = new Gidget.GidgetModule();
 
-        controller.get['/'] = function (err, res) {
+        controller.get['/'] = function (err, req) {
             console.log('Home');
         };
 
-        controller.get['/breweries/:brewery/beers/:beer'] = function (err, res) {
-            console.log('Brewery', res.params.brewery);
-            console.log('Beer', res.params.beer);
+        controller.get['/breweries/:brewery/beers/:beer'] = function (err, req) {
+            console.log('Brewery', req.params.brewery);
+            console.log('Beer', req.params.beer);
         };
 
         gidgetApp.registerModule(controller);
@@ -65,13 +65,13 @@ Gidget.Bootstrapper(Hilary.scope('app'), {
         // here. you would merely register them
         var controller = new Gidget.GidgetModule();
 
-        controller.get['/'] = function (err, res) {
+        controller.get['/'] = function (err, req) {
             console.log('Home');
         };
 
-        controller.get['/breweries/:brewery/beers/:beer'] = function (err, res) {
-            console.log('Brewery', res.params.brewery);
-            console.log('Beer', res.params.beer);
+        controller.get['/breweries/:brewery/beers/:beer'] = function (err, req) {
+            console.log('Brewery', req.params.brewery);
+            console.log('Beer', req.params.beer);
         };
 
         gidgetApp.registerModule(controller);
@@ -107,13 +107,13 @@ Gidget.Bootstrapper(null, {
             // here. you would merely register them
             var controller = new Gidget.GidgetModule();
 
-            controller.get['/'] = function (err, res) {
+            controller.get['/'] = function (err, req) {
                 console.log('Home', asyncData);
             };
 
-            controller.get['/breweries/:brewery/beers/:beer'] = function (err, res) {
-                console.log('Brewery', res.params.brewery);
-                console.log('Beer', res.params.beer);
+            controller.get['/breweries/:brewery/beers/:beer'] = function (err, req) {
+                console.log('Brewery', req.params.brewery);
+                console.log('Beer', req.params.beer);
             };
 
             gidgetApp.registerModule(controller);
