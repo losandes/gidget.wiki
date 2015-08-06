@@ -88,7 +88,7 @@ For instance, if the error, ``{ status: 500, message: 'whoops!' }``, is passed t
 //    composeLifecycle: function (err, gidgetApp, pipeline) {
 
         pipeline.on.error(function (err) {
-            throw(err);
+            throw err;
         });
 
 //    }
