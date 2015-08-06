@@ -6,20 +6,20 @@ There are two ways that you can register your routes on a ``GidgetModule``. The 
 ```JavaScript
 var controller = new Gidget.GidgetModule();
 
-contoller.get['/my/get'] = function (err, res) {
-    console.log('/my/get', res);
+contoller.get['/my/get'] = function (err, req) {
+    console.log('/my/get', req);
 };
 
-contoller.post['/my/post'] = function (err, res) {
-    console.log('/my/post', res);
+contoller.post['/my/post'] = function (err, req) {
+    console.log('/my/post', req);
 };
 
-contoller.put['/my/put'] = function (err, res) {
-    console.log('/my/put', res);
+contoller.put['/my/put'] = function (err, req) {
+    console.log('/my/put', req);
 };
 
-contoller.del['/my/del'] = function (err, res) {
-    console.log('/my/del', res);
+contoller.del['/my/del'] = function (err, req) {
+    console.log('/my/del', req);
 };
 ```
 
@@ -29,20 +29,20 @@ The second way you can register routes is inspired by [express](http://expressjs
 ```JavaScript
 var controller = new Gidget.GidgetModule();
 
-contoller.register.get('/my/get', function (err, res) {
-    console.log('/my/get', res);
+contoller.register.get('/my/get', function (err, req) {
+    console.log('/my/get', req);
 });
 
-contoller.register.post('/my/post', function (err, res) {
-    console.log('/my/post', res);
+contoller.register.post('/my/post', function (err, req) {
+    console.log('/my/post', req);
 });
 
-contoller.register.put('/my/put', function (err, res) {
-    console.log('/my/put', res);
+contoller.register.put('/my/put', function (err, req) {
+    console.log('/my/put', req);
 });
 
-contoller.del('/my/del', function (err, res) {
-    console.log('/my/del', res);
+contoller.del('/my/del', function (err, req) {
+    console.log('/my/del', req);
 });
 ```
 
@@ -53,15 +53,15 @@ Each route can have a pipeline, which is to say that you can introduce ``before`
 var controller = new Gidget.GidgetModule();
 
 contoller.get['/my/get'] = new GidgetRoute({
-    before: function (err, res) {
+    before: function (err, req) {
         // do something before the routeHandler fires
-        // changes you make to the response object are 
+        // changes you make to the request object are 
         // received by the routeHandler
     },
-    routeHandler: function (err, res) {
-        console.log('/my/get', res);
+    routeHandler: function (err, req) {
+        console.log('/my/get', req);
     },
-    after: function (err, res) {
+    after: function (err, req) {
         // do something after the routeHandler fires    
     }
 });
