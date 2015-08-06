@@ -78,20 +78,17 @@ After a route is executed, the after-route-execution event is triggered.
 ```
 
 ### Registering an on-error event
-When an error is emitted, it will be passed to all registered on-error handlers.
+When an error is emitted, it will be passed to all registered on-error handlers. The err argument of this may be manipulated from its original form: Gidget attempts to transform errors into JavaScript Error objects.
+
+For instance, if the error, ``{ status: 500, message: 'whoops!' }``, is passed through the pipeline and Gidget emits that error, ``err.message`` would equal 'whoops!' and ``err.data`` would equal ``{ status: 500, message: 'whoops!' }``.
+
 
 ```JavaScript
 // Gidget.Bootstrapper({
 //    composeLifecycle: function (err, gidgetApp, pipeline) {
 
         pipeline.on.error(function (err) {
-            if (err && err.message) {
-                throw err;
-            } else if (typeof err === 'string') {
-                throw new Error(err);
-            } else {
-                console.log(err);
-            }
+            throw(err);
         });
 
 //    }
@@ -110,7 +107,7 @@ You can just register a function as an event handler, when registering pipeline 
 
 ###Limiting an event to one execution
 
-Sometimes we only want an eventHandler to be executed once. All event handlers that are registered in Gidget can be configured to behave this way by adding a ``once`` property to the eventHandler.
+Sometimes we only want an eventHandler to be executed once. All event handlers that are registered in Hilary can be configured to behave this way by adding a ``once`` property to the eventHandler.
 
 ```JavaScript
 // Gidget.Bootstrapper({
