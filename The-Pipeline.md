@@ -3,7 +3,7 @@ Gidget emits several events, which you can register handlers for. Each event sup
 ### tl;dr
 
 #### Handlers
-- pipeline.before.routeResolution(err, uri, next)
+- pipeline.before.routeResolution(err, request, next)
 - pipeline.before.routeExecution(err, request, next)
 - pipeline.after.routeResolution(err, request, next)
 - pipeline.after.routeExecution(err, request)
@@ -24,8 +24,8 @@ Before a route is resolved, the before-route-resolution event is triggered.
 // Gidget.Bootstrapper({
 //    composeLifecycle: function (err, gidgetApp, pipeline) {
 
-        pipeline.before.routeResolution(function (err, uri) {
-            console.log('before route resolution', uri);
+        pipeline.before.routeResolution(function (err, req) {
+            console.log('before route resolution', req);
         });
 
 //    }
