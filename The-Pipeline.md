@@ -4,14 +4,14 @@ Gidget emits several events, which you can register handlers for. Each event sup
 
 #### Handlers
 - pipeline.before.routeResolution(err, uri, next)
-- pipeline.before.routeExecution(err, response, next)
-- pipeline.after.routeResolution(err, response, next)
-- pipeline.after.routeExecution(err, response)
+- pipeline.before.routeExecution(err, request, next)
+- pipeline.after.routeResolution(err, request, next)
+- pipeline.after.routeExecution(err, request)
 - pipeline.on.error(err)
 
 #### Params
 - @param **err** (Error): an exception if one was passed from earlier in the pipeline
-- @param **response** (Object): the response object, in it's current state
+- @param **request** (Object): the request object, in it's current state
 - @param **uri** (Object): a URI object, which breaks a URL into it's parts (i.e. path, query, host, port, etc.)
 - @param **next** (Function)(optional): When next is declared in your routeHandler, it must be executed to continue the pipeline. This gives you the opportunity to run asynchronous operations in your handler.
 
@@ -39,8 +39,8 @@ After a route is resolved, the after-route-resolution event is triggered.
 // Gidget.Bootstrapper({
 //    composeLifecycle: function (err, gidgetApp, pipeline) {
 
-        pipeline.after.routeResolution(function (err, res) {
-            console.log('after route resolution', res);
+        pipeline.after.routeResolution(function (err, req) {
+            console.log('after route resolution', req);
         });
 
 //    }
@@ -54,8 +54,8 @@ Before a route is executed, the before-route-execution event is triggered.
 // Gidget.Bootstrapper({
 //    composeLifecycle: function (err, gidgetApp, pipeline) {
 
-        pipeline.before.routeExecution(function (err, res) {
-            console.log('before route execution', res);
+        pipeline.before.routeExecution(function (err, req) {
+            console.log('before route execution', req);
         });
 
 //    }
@@ -69,8 +69,8 @@ After a route is executed, the after-route-execution event is triggered.
 // Gidget.Bootstrapper({
 //    composeLifecycle: function (err, gidgetApp, pipeline) {
 
-        pipeline.after.routeExecution(function (err, res) {
-            console.log('after route execution', res);
+        pipeline.after.routeExecution(function (err, req) {
+            console.log('after route execution', req);
         });
 
 //    }
