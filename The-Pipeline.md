@@ -16,7 +16,9 @@ Hilary emits several events, which you can register handlers for. Each event sup
 - @param **data** (Object): the payload of the data argument depends on the event (details provided per event)
 - @param **next** (Function)(optional): When next is declared in your routeHandler, it must be executed to continue the pipeline. This gives you the opportunity to run asynchronous operations in your handler.
 
-> note that the examples in this article comment out the ``composeLifecycle`` function of a ``Bootstrapper``. This is to illustrate that the recommended way to register events is in the ``composeLifecycle`` function. The pipeline can also be found at ``scope.getContext().pipeline``. ``scope.registerEvent`` is deprecated.
+> note that the examples in this article comment out the ``composeLifecycle`` function of a ``Bootstrapper``. This is to illustrate that the recommended way to register events is in the ``composeLifecycle`` function. The pipeline can also be found at ``scope.getContext().pipeline``. 
+
+> ``scope.registerEvent`` is deprecated.
 
 ### Registering a before-register event
 Before a module is registered, the ``hilary::before::register`` event is triggered. The data payload includes:
