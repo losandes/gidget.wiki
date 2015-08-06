@@ -21,7 +21,7 @@ Gidget emits several events, which you can register handlers for. Each event sup
 Before a route is resolved, the before-route-resolution event is triggered.
 
 ```JavaScript
-// scope.Bootstrapper({
+// Gidget.Bootstrapper({
 //    composeLifecycle: function (err, gidgetApp, pipeline) {
 
         pipeline.before.routeResolution(function (err, uri) {
@@ -36,7 +36,7 @@ Before a route is resolved, the before-route-resolution event is triggered.
 After a route is resolved, the after-route-resolution event is triggered.
 
 ```JavaScript
-// scope.Bootstrapper({
+// Gidget.Bootstrapper({
 //    composeLifecycle: function (err, gidgetApp, pipeline) {
 
         pipeline.after.routeResolution(function (err, res) {
@@ -51,7 +51,7 @@ After a route is resolved, the after-route-resolution event is triggered.
 Before a route is executed, the before-route-execution event is triggered.
 
 ```JavaScript
-// scope.Bootstrapper({
+// Gidget.Bootstrapper({
 //    composeLifecycle: function (err, gidgetApp, pipeline) {
 
         pipeline.before.routeExecution(function (err, res) {
@@ -66,7 +66,7 @@ Before a route is executed, the before-route-execution event is triggered.
 After a route is executed, the after-route-execution event is triggered.
 
 ```JavaScript
-// scope.Bootstrapper({
+// Gidget.Bootstrapper({
 //    composeLifecycle: function (err, gidgetApp, pipeline) {
 
         pipeline.after.routeExecution(function (err, res) {
@@ -81,7 +81,7 @@ After a route is executed, the after-route-execution event is triggered.
 When an error is emitted, it will be passed to all registered on-error handlers.
 
 ```JavaScript
-// scope.Bootstrapper({
+// Gidget.Bootstrapper({
 //    composeLifecycle: function (err, gidgetApp, pipeline) {
 
         pipeline.on.error(function (err) {
@@ -94,6 +94,61 @@ When an error is emitted, it will be passed to all registered on-error handlers.
             }
         });
 
+//    }
+// });
+```
+
+
+### The PipelineEvent
+You can just register a function as an event handler, when registering pipeline events. When you need to register a more complex eventHandler, it's best to do this with a ``PipelineEvent``. PipelineEvents accept one argument with the following acceptable properties:
+
+- **eventHandler** (Function): The action to be taken when the event is triggered (examples above).
+- **once** (Boolean): when true, this event will be removed after the first time it is triggered.  
+- **remove** (Function): When this function returns true, the eventHandler will be removed from the pipeline, and will not be triggered again. It accepts the same arguments as the eventHandler, omitting ``next``
+
+> note that ``once`` and ``remove`` are not intended to be used together. ``once`` trumps ``remove``.
+
+###Limiting an event to one execution
+
+Sometimes we only want an eventHandler to be executed once. All event handlers that are registered in Hilary can be configured to behave this way by adding a ``once`` property to the eventHandler.
+
+```JavaScript
+// Gidget.Bootstrapper({
+//    composeLifecycle: function (err, gidgetApp, pipeline) {
+
+        pipeline.before.routeResolution(new gidgetApp.PipelineEvent({
+            eventHandler: function (err, uri) {
+                console.log('before route resolution', uri);
+            },
+            once: true
+        }));
+        
+//    }
+// });
+```
+
+### Removing events after they execute
+
+Deciding whether or not an event can be removed is not always as simple as the ``once`` feature. To conditionally remove an event after it is triggered, use the ``remove`` feature. When ``remove`` returns true, the event will be removed from the pipeline and will not be triggered again.
+
+```JavaScript
+// Gidget.Bootstrapper({
+//    composeLifecycle: function (err, gidgetApp, pipeline) {
+
+        pipeline.before.routeResolution(new gidgetApp.PipelineEvent({
+            eventHandler: function (err, uri) {
+                if (uri.path === '/foo') {
+                    uri.path = '/foo/once';    
+                }
+            },
+            // remove: when
+            remove: function (err, uri) {
+                if (uri.path === '/foo/once') {
+                    return true;
+                }
+            }
+        }));
+        
 //    }
 // });
 ```
