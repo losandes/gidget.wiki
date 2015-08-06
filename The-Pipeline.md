@@ -6,7 +6,7 @@ Gidget emits several events, which you can register handlers for. Each event sup
 - pipeline.before.routeResolution(err, uri, next)
 - pipeline.before.routeExecution(err, response, next)
 - pipeline.after.routeResolution(err, response, next)
-- pipeline.after.routeExecution(err, response, next)
+- pipeline.after.routeExecution(err, response)
 - pipeline.on.error(err)
 
 #### Params
