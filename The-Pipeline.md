@@ -114,8 +114,8 @@ Sometimes we only want an eventHandler to be executed once. All event handlers t
 //    composeLifecycle: function (err, gidgetApp, pipeline) {
 
         pipeline.before.routeResolution(new gidgetApp.PipelineEvent({
-            eventHandler: function (err, uri) {
-                console.log('before route resolution', uri);
+            eventHandler: function (err, req) {
+                console.log('before route resolution', req);
             },
             once: true
         }));
@@ -133,14 +133,14 @@ Deciding whether or not an event can be removed is not always as simple as the `
 //    composeLifecycle: function (err, gidgetApp, pipeline) {
 
         pipeline.before.routeResolution(new gidgetApp.PipelineEvent({
-            eventHandler: function (err, uri) {
-                if (uri.path === '/foo') {
-                    uri.path = '/foo/once';    
+            eventHandler: function (err, req) {
+                if (req.uri.path === '/foo') {
+                    req.uri.path = '/foo/once';    
                 }
             },
             // remove: when
-            remove: function (err, uri) {
-                if (uri.path === '/foo/once') {
+            remove: function (err, req) {
+                if (req.uri.path === '/foo/once') {
                     return true;
                 }
             }
