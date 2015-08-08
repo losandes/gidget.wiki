@@ -28,8 +28,10 @@ You can also navigate programmatically.
 You can set the title of the page three different ways now. In this first example, inside your route handler, when you set the `title` on the `request`, the `routeEngine` will respect this title when setting the browser history.
 
 ```JavaScript
-self.get['/example2'] = function (err, req) {
-    req.title = 'Example 2';
+var controller = new Gidget.GidgetModule();
+
+controller.get['/examples/:example'] = function (err, req) {
+    req.title = 'Examples | ' + req.params.example;
 };
 ```
 
