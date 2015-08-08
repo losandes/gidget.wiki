@@ -71,7 +71,9 @@ contoller.get['/my/get'] = new GidgetRoute({
 Each route can set the page title, from within the route handler by setting the `title` property on the `request`. After the route pipeline completes, `Gidget` updates the browser history, and will use the `request.title` if it is set. When it isn't set, `Gidget` will attempt to use the original `document.title` that existed with `Gidget` was loaded.
 
 ```JavaScript
-self.get['/examples/:example'] = function (err, req) {
+var controller = new GidgetModule();
+
+controller.get['/examples/:example'] = function (err, req) {
     req.title = 'Examples | ' + req.params.example;
 };
 ```
