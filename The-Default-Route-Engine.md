@@ -20,7 +20,69 @@ Gidget will intercept anchor clicks and the ``popstate`` of the browser, once it
 
 You can also navigate programmatically.
 
-[TODO: `navigate`, `get`, `post`, `put`, `del`]
+[TODO: `navigate`, `get`, `post`, `put`, `patch`, `del`]
+
+#### Navigate
+`navigate` will attempt to execute a matching [GET] route, and update the browser history.
+
+```JavaScript
+gidgetApp.routeEngine.navigate({
+    path: '/example2',
+    data: { title: 'Example 2' },
+    pushStateToHistory: true,
+    callback: function (req) {
+        console.log(req);
+    }
+});
+
+// OR
+gidgetApp.routeEngine.navigate('/example2', { title: 'Example 2' }, true);
+```
+
+#### Get
+`get` will attempt to execute a matching [GET] route.
+
+```JavaScript
+gidgetApp.routeEngine.get('/example2', function (req) {
+    console.log(req);
+});
+```
+
+#### Post
+`post` will attempt to execute a matching [POST] route.
+
+```JavaScript
+gidgetApp.routeEngine.post('/example2', { id: 42, name: 'hello' }, function (req, payload) {
+    console.log(req, payload);
+});
+```
+
+#### Put
+`put` will attempt to execute a matching [PUT] route.
+
+```JavaScript
+gidgetApp.routeEngine.put('/example2', { id: 42, name: 'hello' }, function (req, payload) {
+    console.log(req, payload);
+});
+```
+
+#### Patch
+`patch` will attempt to execute a matching [PATCH] route.
+
+```JavaScript
+gidgetApp.routeEngine.patch('/example2', { id: 42, name: 'hello' }, function (req, payload) {
+    console.log(req, payload);
+});
+```
+
+#### Delete
+`del` will attempt to execute a matching [DELETE] route.
+
+```JavaScript
+gidgetApp.routeEngine.del('/example2', function (req) {
+    console.log(req);
+});
+```
 
 
 ### Setting page titles
