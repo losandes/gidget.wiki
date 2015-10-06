@@ -20,8 +20,6 @@ Gidget will intercept anchor clicks and the ``popstate`` of the browser, once it
 
 You can also navigate programmatically.
 
-[TODO: `navigate`, `get`, `post`, `put`, `patch`, `del`]
-
 #### Navigate
 `navigate` will attempt to execute a matching [GET] route, and update the browser history.
 
@@ -37,6 +35,28 @@ gidgetApp.routeEngine.navigate({
 
 // OR
 gidgetApp.routeEngine.navigate('/example2', { title: 'Example 2' }, true);
+```
+
+##### Setting page titles
+
+You can set the title of the page three different ways now. In this first example, inside your route handler, when you set the `title` on the `request`, the `routeEngine` will respect this title when setting the browser history.
+
+```JavaScript
+var controller = new Gidget.GidgetModule();
+
+controller.get['/examples/:example'] = function (err, req) {
+    req.title = 'Examples | ' + req.params.example;
+};
+```
+
+When programmatically navigating to another page, you can set the title, by defining it in the second argument.
+```JavaScript
+gidgetApp.routeEngine.navigate('/example2', { title: 'Example 2' });
+```
+
+If you want to manipulate the title of the current page, without navigating to another page, you can use `updateHistory`.
+```JavaScript
+gidgetApp.routeEngine.updateHistory('/example2', { title: 'Example 2' });
 ```
 
 #### Get
@@ -82,27 +102,4 @@ gidgetApp.routeEngine.patch('/example2', { id: 42, name: 'hello' }, function (re
 gidgetApp.routeEngine.del('/example2', function (req) {
     console.log(req);
 });
-```
-
-
-### Setting page titles
-
-You can set the title of the page three different ways now. In this first example, inside your route handler, when you set the `title` on the `request`, the `routeEngine` will respect this title when setting the browser history.
-
-```JavaScript
-var controller = new Gidget.GidgetModule();
-
-controller.get['/examples/:example'] = function (err, req) {
-    req.title = 'Examples | ' + req.params.example;
-};
-```
-
-When programmatically navigating to another page, you can set the title, by defining it in the second argument.
-```JavaScript
-gidgetApp.routeEngine.navigate('/example2', { title: 'Example 2' });
-```
-
-If you want to manipulate the title of the current page, without navigating to another page, you can use `updateHistory`.
-```JavaScript
-gidgetApp.routeEngine.updateHistory('/example2', { title: 'Example 2' });
 ```
