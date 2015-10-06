@@ -6,5 +6,5 @@
 * [Default Route Engine](https://github.com/Acatar/gidget/wiki/The-Default-Route-Engine)
 * [Router Pipeline](https://github.com/Acatar/gidget/wiki/The-Pipeline)
 
-## Modules / Controllers
-* [Gidget Modules](https://github.com/Acatar/gidget/wiki/Gidget-Modules)
+## Controllers
+* [Gidget Modules (Controllers)](https://github.com/Acatar/gidget/wiki/Gidget-Modules)
