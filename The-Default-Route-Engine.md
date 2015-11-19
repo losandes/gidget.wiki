@@ -37,6 +37,77 @@ gidgetApp.routeEngine.navigate({
 gidgetApp.routeEngine.navigate('/example2', { title: 'Example 2' }, true);
 ```
 
+#### Back
+`back` will attempt to take you back to the previous route.
+
+```JavaScript
+gidgetApp.routeEngine.back();
+```
+
+You can also pass an optional index:
+
+```JavaScript
+gidgetApp.routeEngine.back(3);
+```
+
+#### Forward
+`forward` will attempt to take you forward to a page you were at before going back.
+
+```JavaScript
+gidgetApp.routeEngine.forward();
+```
+
+You can also pass an optional index:
+
+```JavaScript
+gidgetApp.routeEngine.forward(3);
+```
+
+#### Go
+`go` will attempt to take you a given state in the browser history.
+
+```JavaScript
+// backward
+gidgetApp.routeEngine.go(-3);
+// is the same as
+gidgetApp.routeEngine.back(3);
+
+// forward
+gidgetApp.routeEngine.go(3);
+// is the same as
+gidgetApp.routeEngine.forward(3);
+```
+
+You can also pass an optional index:
+
+```JavaScript
+gidgetApp.routeEngine.forward(3);
+```
+
+#### Back To The Future
+`backToTheFuture` will attempt to forward you to the last page that you were on, updating the history. For instance, lets say you navigated from page 1 to page 2. After calling `backToTheFuture`, you would again be on page 1. Unlike back, though, your history would show that you navigated from page 1, to page 2 and back to page 1 again.
+
+```JavaScript
+gidgetApp.routeEngine.backToTheFuture();
+```
+
+#### Get History
+`getHistory` will provide you with the history array for moving backwards.
+
+```JavaScript
+gidgetApp.routeEngine.getHistory();
+```
+
+#### Get Last Route
+`getLastRoute` just provides the previous route that was executed.
+
+#### Get Future
+`getFuture` will provide you with the history array for moving forwards.
+
+```JavaScript
+gidgetApp.routeEngine.getFuture();
+```
+
 ##### Setting page titles
 
 You can set the title of the page three different ways now. In this first example, inside your route handler, when you set the `title` on the `request`, the `routeEngine` will respect this title when setting the browser history.
