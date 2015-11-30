@@ -1,4 +1,4 @@
-Gidget Modules are akin to controllers or Nancy Modules. They are where you define your routes and route handlers. Every ``GidgetModule`` has ``get``, ``post``, ``put``, and ``del`` objects that can be defined with your routes.
+Gidget Modules are akin to controllers. They are where you define your routes and route handlers. Every ``GidgetModule`` has ``get``, ``post``, ``put``, ``patch``, and ``del`` objects that can be defined with your routes. For more information about executing routes, read the [Default Route Engine article](https://github.com/Acatar/gidget/wiki/The-Default-Route-Engine).
 
 ### Registering routes, Nancy style
 There are two ways that you can register your routes on a ``GidgetModule``. The first that we'll explore is inspired by [NancyFx](http://nancyfx.org/). We add the routes to an existing verb with brackets:
