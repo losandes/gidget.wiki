@@ -12,17 +12,17 @@ contoller.get['/my/get'] = function (err, req) {
 
 contoller.post['/my/post'] = function (err, req) {
     console.log('/my/post', req);
-    console.log('writable routes hava  payload:', req.payload);
+    console.log('writable routes have a payload:', req.payload);
 };
 
 contoller.put['/my/put'] = function (err, req) {
     console.log('/my/put', req);
-    console.log('writable routes hava  payload:', req.payload);
+    console.log('writable routes have a payload:', req.payload);
 };
 
 contoller.patch['/my/patch'] = function (err, req) {
     console.log('/my/put', req);
-    console.log('writable routes hava  payload:', req.payload);
+    console.log('writable routes have a payload:', req.payload);
 };
 
 contoller.del['/my/del'] = function (err, req) {
@@ -42,17 +42,17 @@ contoller.register.get('/my/get', function (err, req) {
 
 contoller.register.post('/my/post', function (err, req) {
     console.log('/my/post', req);
-    console.log('writable routes hava  payload:', req.payload);
+    console.log('writable routes have a payload:', req.payload);
 });
 
 contoller.register.put('/my/put', function (err, req) {
     console.log('/my/put', req);
-    console.log('writable routes hava  payload:', req.payload);
+    console.log('writable routes have a payload:', req.payload);
 });
 
 contoller.register.put('/my/patch', function (err, req) {
     console.log('/my/put', req);
-    console.log('writable routes hava  payload:', req.payload);
+    console.log('writable routes have a payload:', req.payload);
 });
 
 contoller.del('/my/del', function (err, req) {
