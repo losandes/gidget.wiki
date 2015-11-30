@@ -1,7 +1,7 @@
 Gidget Modules are akin to controllers. They are where you define your routes and route handlers. Every ``GidgetModule`` has ``get``, ``post``, ``put``, ``patch``, and ``del`` objects that can be defined with your routes. For more information about executing routes, read the [Default Route Engine article](https://github.com/Acatar/gidget/wiki/The-Default-Route-Engine).
 
 ### Registering routes, Nancy style
-There are two ways that you can register your routes on a ``GidgetModule``. The first that we'll explore is inspired by [NancyFx](http://nancyfx.org/). We add the routes to an existing verb with brackets:
+There are two ways that you can register your routes on a ``GidgetModule``. The first that we'll explore is inspired by [NancyFx](http://nancyfx.org/). We add the routes to an existing verb with bracket notation:
 
 ```JavaScript
 var controller = new Gidget.GidgetModule();
@@ -55,7 +55,7 @@ contoller.register.put('/my/patch', function (err, req) {
     console.log('writable routes have a payload:', req.payload);
 });
 
-contoller.del('/my/del', function (err, req) {
+contoller.register.del('/my/del', function (err, req) {
     console.log('/my/del', req);
 });
 ```
@@ -82,12 +82,4 @@ contoller.get['/my/get'] = new GidgetRoute({
 ```
 
 ### Setting the page title
-Each route can set the page title, from within the route handler by setting the `title` property on the `request`. After the route pipeline completes, `Gidget` updates the browser history, and will use the `request.title` if it is set. When it isn't set, `Gidget` will attempt to use the original `document.title` that existed with `Gidget` was loaded.
-
-```JavaScript
-var controller = new Gidget.GidgetModule();
-
-controller.get['/examples/:example'] = function (err, req) {
-    req.title = 'Examples | ' + req.params.example;
-};
-```
+See [Setting page titles](https://github.com/Acatar/gidget/wiki/The-Default-Route-Engine#setting-page-titles) in the Default Route Engine article.
